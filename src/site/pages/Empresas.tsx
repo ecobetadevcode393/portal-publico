@@ -1,5 +1,15 @@
+"use client";
+
+import { useState } from "react";
 import { Recycle, BarChart3, Award, Building2, ArrowRight, CheckCircle } from "lucide-react";
 import Link from "next/link";
+
+
+import imgBannerEmpresa from "@/imports/TelaInicial/banner.png";
+import imgDotEco from "@/imports/TelaInicial/founder.png";
+import imgMetaeb from "@/imports/TelaInicial/metaeb.png";
+import imgPlanetaipil from "@/imports/TelaInicial/planetaipil.png";
+import imgQualidadepdn from "@/imports/TelaInicial/qualidadepdn.png";
 
 const solutions = [
   {
@@ -32,10 +42,45 @@ const stats = [
   { value: "€12M", label: "economia gerada" },
 ];
 
+const empresaSlides = [
+  {
+    id: 0,
+    alt: "Banner Empresas Eco Beta",
+    src: imgBannerEmpresa.src,
+  },
+  {
+    id: 1,
+    alt: "Dot Eco",
+    src: imgDotEco.src,
+  },
+  {
+    id: 2,
+    alt: "Meta EB",
+    src: imgMetaeb.src,
+  },
+  {
+    id: 3,
+    alt: "Planeta IPIL",
+    src: imgPlanetaipil.src,
+  },
+  {
+    id: 4,
+    alt: "Qualidade PDN",
+    src: imgQualidadepdn.src,
+  },
+];
+
 export default function Empresas() {
+  const [empresaCurrent, setEmpresaCurrent] = useState(0);
+  const empresaSlide = empresaSlides[empresaCurrent];
+
+  const empresaPrev = () =>
+    setEmpresaCurrent((c) => (c === 0 ? empresaSlides.length - 1 : c - 1));
+  const empresaNext = () =>
+    setEmpresaCurrent((c) => (c === empresaSlides.length - 1 ? 0 : c + 1));
+
   return (
     <div style={{ fontFamily: "'Inter', sans-serif" }}>
-
       {/* Hero */}
       <section
         className="w-full py-20 px-4"
@@ -44,7 +89,10 @@ export default function Empresas() {
       >
         <div className="max-w-[1200px] mx-auto flex flex-col md:flex-row items-center gap-12">
           <div className="flex-1 text-white">
-            <p className="font-bold mb-3" style={{ fontSize: "14px", color: "rgba(255,255,255,0.8)" }}>
+            <p
+              className="font-bold mb-3"
+              style={{ fontSize: "14px", color: "rgba(255,255,255,0.8)" }}
+            >
               Eco Beta para Empresas
             </p>
             <h1
@@ -54,7 +102,10 @@ export default function Empresas() {
             >
               Sustentabilidade<br />que gera resultado.
             </h1>
-            <p className="leading-relaxed mb-8 opacity-90" style={{ fontSize: "16px", maxWidth: "480px" }}>
+            <p
+              className="leading-relaxed mb-8 opacity-90"
+              style={{ fontSize: "16px", maxWidth: "480px" }}
+            >
               Ajudamos empresas a reduzir resíduos, obter certificações ambientais e transformar
               reciclagem em vantagem competitiva.
             </p>
@@ -84,7 +135,10 @@ export default function Empresas() {
                 className="flex flex-col items-center justify-center p-6 rounded-2xl text-center"
                 style={{ backgroundColor: "rgba(255,255,255,0.15)" }}
               >
-                <span className="font-black text-white" style={{ fontSize: "clamp(28px, 3vw, 40px)", fontWeight: 900 }}>
+                <span
+                  className="font-black text-white"
+                  style={{ fontSize: "clamp(28px, 3vw, 40px)", fontWeight: 900 }}
+                >
                   {s.value}
                 </span>
                 <span className="text-white opacity-80 mt-1" style={{ fontSize: "13px" }}>
@@ -92,6 +146,78 @@ export default function Empresas() {
                 </span>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Empresa Carousel */}
+      <section
+        className="w-full py-12 px-4 bg-white"
+        aria-labelledby="empresa-carousel-heading"
+      >
+        <div className="max-w-[1200px] mx-auto">
+          <div className="text-center mb-8">
+            <h2
+              id="empresa-carousel-heading"
+              className="font-black"
+              style={{ fontSize: "clamp(22px, 2.8vw, 34px)", fontWeight: 900, color: "#1a1a1a" }}
+            >
+              Empresas Parceiras
+            </h2>
+          </div>
+
+          <div className="relative">
+            <div className="flex justify-center">
+              <img
+                src={empresaSlide.src}
+                alt={empresaSlide.alt}
+                className="w-full max-w-[820px] h-auto object-contain rounded-2xl shadow-lg"
+              />
+            </div>
+
+            <button
+              onClick={empresaPrev}
+              className="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 z-20 flex items-center justify-center rounded-full hover:opacity-80 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00a830]"
+              style={{ width: 52, height: 52, backgroundColor: "#353535" }}
+              aria-label="Slide anterior"
+            >
+              <span style={{ color: "#fff", fontSize: 22, lineHeight: 1 }}>‹</span>
+            </button>
+
+            <button
+              onClick={empresaNext}
+              className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 z-20 flex items-center justify-center rounded-full hover:opacity-80 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00a830]"
+              style={{ width: 52, height: 52, backgroundColor: "#353535" }}
+              aria-label="Próximo slide"
+            >
+              <span style={{ color: "#fff", fontSize: 22, lineHeight: 1 }}>›</span>
+            </button>
+
+            <div
+              className="flex items-center justify-center gap-2 mt-6"
+              role="tablist"
+              aria-label="Slides Empresas"
+            >
+              {empresaSlides.map((s, i) => (
+                <button
+                  key={s.id}
+                  role="tab"
+                  aria-selected={i === empresaCurrent}
+                  aria-label={`Slide ${i + 1}`}
+                  onClick={() => setEmpresaCurrent(i)}
+                  style={{
+                    width: i === empresaCurrent ? 32 : 14,
+                    height: 12,
+                    borderRadius: i === empresaCurrent ? 6 : 50,
+                    backgroundColor: i === empresaCurrent ? "#017c24" : "#d9d9d9",
+                    border: "none",
+                    cursor: "pointer",
+                    transition: "all 0.3s ease",
+                    padding: 0,
+                  }}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -127,10 +253,16 @@ export default function Empresas() {
                   >
                     <Icon size={28} style={{ color: "#00a830" }} />
                   </div>
-                  <h3 className="font-bold mb-3" style={{ fontSize: "18px", fontWeight: 700, color: "#1a1a1a" }}>
+                  <h3
+                    className="font-bold mb-3"
+                    style={{ fontSize: "18px", fontWeight: 700, color: "#1a1a1a" }}
+                  >
                     {sol.title}
                   </h3>
-                  <p className="leading-relaxed mb-5" style={{ fontSize: "14px", color: "#666", flexGrow: 1 }}>
+                  <p
+                    className="leading-relaxed mb-5"
+                    style={{ fontSize: "14px", color: "#666", flexGrow: 1 }}
+                  >
                     {sol.description}
                   </p>
                   <ul className="flex flex-col gap-2">
@@ -177,7 +309,7 @@ export default function Empresas() {
           </Link>
         </div>
       </section>
-
     </div>
   );
 }
+
