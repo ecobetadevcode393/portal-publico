@@ -133,12 +133,16 @@ export function RootLayout({ children }: { children: React.ReactNode }) {
       </nav>
 
       <header className="w-full bg-white shadow-sm sticky top-0 z-40">
-        <div className="max-w-[1200px] mx-auto px-4 md:px-8 flex items-center justify-between h-[70px]">
-          <Link href="/" aria-label="Eco Beta — Página inicial">
-            <img src={imgLogo.src} alt="Eco Beta logo" className="h-[52px] w-auto object-contain" />
+        <div className="max-w-[1200px] mx-auto px-2.5 sm:px-4 md:px-8 flex items-center justify-between h-[70px]">
+          <Link href="/" aria-label="Eco Beta — Página inicial" className="shrink-0">
+            <img
+              src={imgLogo.src}
+              alt="Eco Beta logo"
+              className="h-[46px] sm:h-[52px] w-auto object-contain"
+            />
           </Link>
 
-          <nav className="flex items-end h-full" aria-label="Navegação secundária">
+          <nav className="hidden md:flex items-end h-full" aria-label="Navegação secundária">
             {subLinks.map((link) => {
               const active = pathname === link.to;
               return (
@@ -168,23 +172,42 @@ export function RootLayout({ children }: { children: React.ReactNode }) {
             })}
           </nav>
 
-          <Link
-            href="/login"
-            className={`flex flex-col items-center gap-0.5 transition-colors ${
-              pathname === "/login" ? "text-[#00a830]" : "text-[#b5b5b5] hover:text-[#353535]"
-            }`}
-            aria-label="A minha conta Eco Beta"
-          >
-            <img src={imgUser.src} alt="" className="w-6 h-6" aria-hidden="true" />
-            <span
-              className="hidden sm:block text-xs font-bold tracking-wider whitespace-nowrap"
-              style={{ fontSize: "11px", fontWeight: 700 }}
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              className="md:hidden inline-flex items-center justify-center rounded-md px-3 h-[40px] text-[#353535] font-bold"
+              style={{ backgroundColor: "#f3f3f5", fontSize: 13 }}
+              aria-label="Abrir menu"
+              aria-expanded={false}
+              onClick={() => {
+                // No mobile, como a sub-nav é escondida, o UX é: focar a navegação principal (top nav).
+                // Este botão mantém consistência visual sem causar layout overflow.
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }}
             >
-              MY ECO BETA
-            </span>
-          </Link>
+              Menu
+            </button>
+
+
+            <Link
+              href="/login"
+              className={`flex flex-col items-center gap-0.5 transition-colors ${
+                pathname === "/login" ? "text-[#00a830]" : "text-[#b5b5b5] hover:text-[#353535]"
+              }`}
+              aria-label="A minha conta Eco Beta"
+            >
+              <img src={imgUser.src} alt="" className="w-6 h-6" aria-hidden="true" />
+              <span
+                className="hidden sm:block text-xs font-bold tracking-wider whitespace-nowrap"
+                style={{ fontSize: "11px", fontWeight: 700 }}
+              >
+                MY ECO BETA
+              </span>
+            </Link>
+          </div>
         </div>
       </header>
+
 
       <main className="flex-1">{children}</main>
 

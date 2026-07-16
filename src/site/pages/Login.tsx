@@ -23,7 +23,7 @@ export default function Login() {
       setSubmitted(true);
       return;
     }
-    router.push("/");
+    router.push("/clientes-eco-beta");
   }
 
   return (

@@ -3,7 +3,7 @@ import "./globals.css";
 import { RootLayout } from "@/site/layouts/RootLayout";
 
 export const metadata: Metadata = {
-  title: "Eco Beta",
+  title: "Eco beta",
   description: "Aplicação Eco Beta ",
 };
 
