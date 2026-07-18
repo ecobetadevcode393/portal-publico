@@ -196,13 +196,6 @@ export function RootLayout({ children }: { children: React.ReactNode }) {
               }`}
               aria-label="A minha conta Eco Beta"
             >
-              <img src={imgUser.src} alt="" className="w-6 h-6" aria-hidden="true" />
-              <span
-                className="hidden sm:block text-xs font-bold tracking-wider whitespace-nowrap"
-                style={{ fontSize: "11px", fontWeight: 700 }}
-              >
-                MY ECO BETA
-              </span>
             </Link>
           </div>
         </div>
